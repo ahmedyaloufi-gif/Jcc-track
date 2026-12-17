@@ -1,4 +1,5 @@
-"""Relative forward speed from road-surface optical flow (fixed onboard camera).
+"""NOTE: tried on the X30 night onboard and found unreliable (motion blur on straights, rotation
+in corners); kept for daylight footage. Relative forward speed from road-surface optical flow (fixed onboard camera).
 Tracks features in two road patches either side of the kart; the median downward image
 speed of road texture is proportional to forward speed on a flat track.
 Usage: python extract_speed.py VIDEO out.json"""

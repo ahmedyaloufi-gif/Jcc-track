@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 # ---- tunables (the evidence for each is in analysis/REPORT.md) -------------------------
-TARGET_LENGTH = 1000.0     # m. Lap-sim of a 390cc rental kart vs the 1:05.915 lap gives ~1.0 km
+TARGET_LENGTH = 1115.0     # m. From the X30 onboard: dash speeds x apex-to-apex times (footage_scale.py)
 BASE_WIDTH = 9.0           # m. typical outdoor kart track
 WIDE_WIDTH = 11.0          # m. top straight / top-right straight / V exit (grid & ladder markings)
 MIN_WIDTH = 7.5

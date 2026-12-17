@@ -1,6 +1,6 @@
 # JCC Karting track replica
 
-A 3D, drivable replica of the kart track at the Jeddah Corniche Circuit. It was rebuilt from the official layout outline and an onboard of a 1:05.915 lap, analysed frame by frame.
+A 3D, drivable replica of the kart track at the Jeddah Corniche Circuit. It was rebuilt from four onboard videos (a 1:05.915 rental-kart lap, an IAME X30 lap with dash speeds, a mini-kart daylight onboard and a traffic session), analysed frame by frame, with the layout sketch as a starting shape only.
 
 - **Open `index.html`** in a browser. It works straight from disk; no server is needed. Drive with the arrow keys or WASD (R resets, C changes camera). You can also watch the reference lap at the recorded 1:05.915 pace, race its ghost, and switch between day and night.
 - **Track data:** `track/jcc_track.json` (and `jcc_track.js`, the same data for `file://`). It holds the centreline every 1 m with width, wall offsets and reference speed and time, plus turns, kerbs, tyres, markings, bumps, light poles and landmarks. All units are metres; s is measured from the start/finish line, anticlockwise.
@@ -17,4 +17,4 @@ python analysis/align_video.py        # direction / start-line check against the
 python analysis/extract_yaw.py VIDEO.mp4 out.json X0 X1 Y0 Y1
 ```
 
-`TARGET_LENGTH` in `analysis/build_track.py` sets the overall scale (default 1,000 m).
+`TARGET_LENGTH` in `analysis/build_track.py` sets the overall scale (default 1,115 m, measured from the X30 onboard).
