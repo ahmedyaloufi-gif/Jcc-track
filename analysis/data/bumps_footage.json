@@ -1,0 +1,556 @@
+{
+ "events": [
+  {
+   "video": "X30 dusk",
+   "t": 11.87,
+   "frac": 0.05837441566526159,
+   "strength": 1.24
+  },
+  {
+   "video": "X30 dusk",
+   "t": 12.17,
+   "frac": 0.06366656712614424,
+   "strength": 1.25
+  },
+  {
+   "video": "X30 dusk",
+   "t": 12.73,
+   "frac": 0.0743076755424453,
+   "strength": 2.53
+  },
+  {
+   "video": "X30 dusk",
+   "t": 13.07,
+   "frac": 0.08092300657557505,
+   "strength": 1.29
+  },
+  {
+   "video": "X30 dusk",
+   "t": 13.43,
+   "frac": 0.0884737940496676,
+   "strength": 1.72
+  },
+  {
+   "video": "X30 dusk",
+   "t": 14.13,
+   "frac": 0.10258405375629535,
+   "strength": 1.5
+  },
+  {
+   "video": "X30 night",
+   "t": 6.27,
+   "frac": 0.10282732597225332,
+   "strength": 1.04
+  },
+  {
+   "video": "X30 dusk",
+   "t": 14.43,
+   "frac": 0.10729621899322948,
+   "strength": 3.52
+  },
+  {
+   "video": "X30 night",
+   "t": 10.37,
+   "frac": 0.17511910192904578,
+   "strength": 1.36
+  },
+  {
+   "video": "X30 night",
+   "t": 13.97,
+   "frac": 0.2492942034041651,
+   "strength": 1.18
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 15.67,
+   "frac": 0.2539249126483993,
+   "strength": 1.56
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 15.8,
+   "frac": 0.2560572051666901,
+   "strength": 1.12
+  },
+  {
+   "video": "X30 night",
+   "t": 15.07,
+   "frac": 0.268871992386749,
+   "strength": 1.37
+  },
+  {
+   "video": "X30 dusk",
+   "t": 22.1,
+   "frac": 0.26905310920404063,
+   "strength": 2.5
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 16.83,
+   "frac": 0.27210286400374434,
+   "strength": 1.24
+  },
+  {
+   "video": "X30 dusk",
+   "t": 22.6,
+   "frac": 0.27790337529321524,
+   "strength": 2.47
+  },
+  {
+   "video": "X30 dusk",
+   "t": 23.77,
+   "frac": 0.3009522036695953,
+   "strength": 1.25
+  },
+  {
+   "video": "X30 dusk",
+   "t": 24.57,
+   "frac": 0.31833706077510016,
+   "strength": 1.99
+  },
+  {
+   "video": "X30 night",
+   "t": 22.53,
+   "frac": 0.4025118332101348,
+   "strength": 1.36
+  },
+  {
+   "video": "X30 night",
+   "t": 22.9,
+   "frac": 0.4088136671826406,
+   "strength": 1.01
+  },
+  {
+   "video": "X30 night",
+   "t": 22.97,
+   "frac": 0.40998749213240726,
+   "strength": 1.06
+  },
+  {
+   "video": "X30 dusk",
+   "t": 29.37,
+   "frac": 0.41290994923718444,
+   "strength": 1.03
+  },
+  {
+   "video": "X30 night",
+   "t": 23.37,
+   "frac": 0.4171428906105993,
+   "strength": 1.07
+  },
+  {
+   "video": "X30 night",
+   "t": 23.57,
+   "frac": 0.42037643442288264,
+   "strength": 1.29
+  },
+  {
+   "video": "X30 dusk",
+   "t": 29.9,
+   "frac": 0.4227634788984627,
+   "strength": 1.78
+  },
+  {
+   "video": "X30 dusk",
+   "t": 30.73,
+   "frac": 0.4367137434321339,
+   "strength": 1.31
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 27.6,
+   "frac": 0.4375415075084598,
+   "strength": 1.17
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 27.83,
+   "frac": 0.44063714190054476,
+   "strength": 2.09
+  },
+  {
+   "video": "X30 night",
+   "t": 26.63,
+   "frac": 0.4674224661560889,
+   "strength": 1.05
+  },
+  {
+   "video": "X30 dusk",
+   "t": 32.8,
+   "frac": 0.47180145180386274,
+   "strength": 1.0
+  },
+  {
+   "video": "X30 dusk",
+   "t": 33.23,
+   "frac": 0.4786943751374616,
+   "strength": 1.8
+  },
+  {
+   "video": "X30 dusk",
+   "t": 36.0,
+   "frac": 0.5319497799290123,
+   "strength": 1.77
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 34.67,
+   "frac": 0.5385529702245346,
+   "strength": 2.58
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 34.87,
+   "frac": 0.5412940716422324,
+   "strength": 1.17
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 35.07,
+   "frac": 0.5440858734879742,
+   "strength": 1.09
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 35.2,
+   "frac": 0.5459743242638556,
+   "strength": 1.04
+  },
+  {
+   "video": "X30 dusk",
+   "t": 37.33,
+   "frac": 0.5552835164221316,
+   "strength": 2.2
+  },
+  {
+   "video": "X30 dusk",
+   "t": 38.07,
+   "frac": 0.5696068485031133,
+   "strength": 7.71
+  },
+  {
+   "video": "X30 dusk",
+   "t": 38.67,
+   "frac": 0.5814341688304264,
+   "strength": 1.06
+  },
+  {
+   "video": "X30 dusk",
+   "t": 39.57,
+   "frac": 0.6005592554133463,
+   "strength": 2.93
+  },
+  {
+   "video": "X30 dusk",
+   "t": 40.07,
+   "frac": 0.6117909850052968,
+   "strength": 1.08
+  },
+  {
+   "video": "X30 night",
+   "t": 35.3,
+   "frac": 0.6182941806520035,
+   "strength": 1.07
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 40.2,
+   "frac": 0.62739650900347,
+   "strength": 1.02
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 40.8,
+   "frac": 0.6349374530243516,
+   "strength": 1.4
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 41.1,
+   "frac": 0.6385246829043429,
+   "strength": 1.94
+  },
+  {
+   "video": "X30 dusk",
+   "t": 41.53,
+   "frac": 0.6385868946664276,
+   "strength": 1.8
+  },
+  {
+   "video": "X30 night",
+   "t": 36.7,
+   "frac": 0.6397909201603679,
+   "strength": 1.25
+  },
+  {
+   "video": "X30 dusk",
+   "t": 41.8,
+   "frac": 0.6427388106986414,
+   "strength": 1.11
+  },
+  {
+   "video": "X30 night",
+   "t": 37.13,
+   "frac": 0.6460565176577714,
+   "strength": 1.04
+  },
+  {
+   "video": "X30 night",
+   "t": 38.0,
+   "frac": 0.6597338922097914,
+   "strength": 1.02
+  },
+  {
+   "video": "X30 night",
+   "t": 38.1,
+   "frac": 0.6611514888849979,
+   "strength": 1.52
+  },
+  {
+   "video": "X30 night",
+   "t": 38.47,
+   "frac": 0.6661998818656277,
+   "strength": 1.11
+  },
+  {
+   "video": "X30 night",
+   "t": 38.57,
+   "frac": 0.6676342827968024,
+   "strength": 1.13
+  },
+  {
+   "video": "X30 dusk",
+   "t": 44.0,
+   "frac": 0.6796536092096768,
+   "strength": 1.11
+  },
+  {
+   "video": "X30 night",
+   "t": 40.37,
+   "frac": 0.6961186543422537,
+   "strength": 1.45
+  },
+  {
+   "video": "X30 night",
+   "t": 40.57,
+   "frac": 0.6990327074037148,
+   "strength": 1.1
+  },
+  {
+   "video": "X30 night",
+   "t": 41.13,
+   "frac": 0.7077273257127836,
+   "strength": 1.03
+  },
+  {
+   "video": "X30 dusk",
+   "t": 45.7,
+   "frac": 0.7090865462793007,
+   "strength": 1.74
+  },
+  {
+   "video": "X30 night",
+   "t": 41.23,
+   "frac": 0.7091360389757804,
+   "strength": 1.32
+  },
+  {
+   "video": "X30 night",
+   "t": 49.5,
+   "frac": 0.8341855451243313,
+   "strength": 1.37
+  },
+  {
+   "video": "X30 dusk",
+   "t": 4.73,
+   "frac": 0.8952577651495823,
+   "strength": 7.17
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 60.07,
+   "frac": 0.8952706086878437,
+   "strength": 1.23
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 61.07,
+   "frac": 0.9114043379565565,
+   "strength": 1.05
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 61.47,
+   "frac": 0.9180858652725093,
+   "strength": 1.05
+  },
+  {
+   "video": "X30 dusk",
+   "t": 5.9,
+   "frac": 0.9196077966333838,
+   "strength": 1.14
+  },
+  {
+   "video": "X30 dusk",
+   "t": 6.43,
+   "frac": 0.931553411630673,
+   "strength": 2.78
+  },
+  {
+   "video": "rental night 1:05.915",
+   "t": 62.9,
+   "frac": 0.9429337330689173,
+   "strength": 1.16
+  }
+ ],
+ "bumps": [
+  {
+   "frac": 0.1028,
+   "seen_in": [
+    "X30 dusk",
+    "X30 night"
+   ],
+   "strength": 2.02,
+   "t_video": {
+    "X30 dusk": 14.43,
+    "X30 night": 6.27
+   }
+  },
+  {
+   "frac": 0.2539,
+   "seen_in": [
+    "X30 night",
+    "rental night 1:05.915"
+   ],
+   "strength": 1.29,
+   "t_video": {
+    "X30 night": 13.97,
+    "rental night 1:05.915": 15.8
+   }
+  },
+  {
+   "frac": 0.2706,
+   "seen_in": [
+    "X30 dusk",
+    "X30 night",
+    "rental night 1:05.915"
+   ],
+   "strength": 1.9,
+   "t_video": {
+    "X30 night": 15.07,
+    "X30 dusk": 22.6,
+    "rental night 1:05.915": 16.83
+   }
+  },
+  {
+   "frac": 0.4129,
+   "seen_in": [
+    "X30 dusk",
+    "X30 night"
+   ],
+   "strength": 1.23,
+   "t_video": {
+    "X30 night": 23.57,
+    "X30 dusk": 29.9
+   }
+  },
+  {
+   "frac": 0.4375,
+   "seen_in": [
+    "X30 dusk",
+    "rental night 1:05.915"
+   ],
+   "strength": 1.52,
+   "t_video": {
+    "X30 dusk": 30.73,
+    "rental night 1:05.915": 27.83
+   }
+  },
+  {
+   "frac": 0.4718,
+   "seen_in": [
+    "X30 dusk",
+    "X30 night"
+   ],
+   "strength": 1.28,
+   "t_video": {
+    "X30 night": 26.63,
+    "X30 dusk": 33.23
+   }
+  },
+  {
+   "frac": 0.5413,
+   "seen_in": [
+    "X30 dusk",
+    "rental night 1:05.915"
+   ],
+   "strength": 1.53,
+   "t_video": {
+    "X30 dusk": 36.0,
+    "rental night 1:05.915": 35.2
+   }
+  },
+  {
+   "frac": 0.615,
+   "seen_in": [
+    "X30 dusk",
+    "X30 night"
+   ],
+   "strength": 1.08,
+   "t_video": {
+    "X30 dusk": 40.07,
+    "X30 night": 35.3
+   }
+  },
+  {
+   "frac": 0.6386,
+   "seen_in": [
+    "X30 dusk",
+    "X30 night",
+    "rental night 1:05.915"
+   ],
+   "strength": 1.37,
+   "t_video": {
+    "rental night 1:05.915": 41.1,
+    "X30 dusk": 41.8,
+    "X30 night": 37.13
+   }
+  },
+  {
+   "frac": 0.7077,
+   "seen_in": [
+    "X30 dusk",
+    "X30 night"
+   ],
+   "strength": 1.33,
+   "t_video": {
+    "X30 night": 41.23,
+    "X30 dusk": 45.7
+   }
+  },
+  {
+   "frac": 0.8953,
+   "seen_in": [
+    "X30 dusk",
+    "rental night 1:05.915"
+   ],
+   "strength": 4.2,
+   "t_video": {
+    "X30 dusk": 4.73,
+    "rental night 1:05.915": 60.07
+   }
+  },
+  {
+   "frac": 0.9181,
+   "seen_in": [
+    "X30 dusk",
+    "rental night 1:05.915"
+   ],
+   "strength": 1.08,
+   "t_video": {
+    "rental night 1:05.915": 61.47,
+    "X30 dusk": 5.9
+   }
+  }
+ ]
+}

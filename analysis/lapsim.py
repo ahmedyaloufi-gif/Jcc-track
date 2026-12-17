@@ -9,12 +9,11 @@ G = 9.81
 KART = dict(vmax=23.0, alat=1.35 * G, abrake=1.0 * G, a0=4.0)  # a0: accel at 0 speed, fades to 0 at vmax
 
 
-def lap(scale, kart=KART, step=0.5, anticlockwise=True):
-    q, L = centerline(scale, step, anticlockwise)
+def lap_on(q, step, kart=KART):
+    """Lap sim on an explicit centreline q (N,2) sampled every `step` m. Returns (time, v)."""
     k = np.abs(curvature(q))
     k = np.convolve(np.r_[k[-10:], k, k[:10]], np.ones(7) / 7, 'same')[10:-10]
-    # racing line is wider than the centreline: allow ~1.6x radius in corners (kart uses full width)
-    R = 1.6 / np.maximum(k, 1e-6)
+    R = 1.6 / np.maximum(k, 1e-6)        # racing line uses the width: ~1.6x the centreline radius
     vc = np.minimum(kart['vmax'], np.sqrt(kart['alat'] * R))
     n = len(vc); v = vc.copy()
     for _ in range(3):
@@ -25,7 +24,12 @@ def lap(scale, kart=KART, step=0.5, anticlockwise=True):
         for i in range(2 * n, 0, -1):     # backward pass: braking
             a, b = i % n, (i - 1) % n
             v[b] = min(v[b], np.sqrt(v[a] ** 2 + 2 * kart['abrake'] * step))
-    t = np.sum(step / v)
+    return float(np.sum(step / v)), v
+
+
+def lap(scale, kart=KART, step=0.5, anticlockwise=True):
+    q, L = centerline(scale, step, anticlockwise)
+    t, v = lap_on(q, step, kart)
     return t, L, v, q
 
 

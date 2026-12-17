@@ -12,6 +12,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from geometry import centerline, curvature
 from align_video import align, LAP
+from geometry import resample_closed
+from lapsim import KART, lap_on
+import footage_geometry
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -36,6 +39,43 @@ def rnd(a, n=2):
     return [round(float(x), n) for x in a]
 
 
+def detect_turns(q, k, ks, v, tt, STEP, min_deg=25):
+    n = len(q); s = np.arange(n) * STEP
+    video_t_at_s = lambda x: float(tt[int(round(x / STEP)) % n])
+    thr = 1 / 55.0
+    sign = np.where(ks > thr, 1, np.where(ks < -thr, -1, 0))
+    segs = []; i = 0
+    start = int(np.argmin(np.abs(ks)))                    # begin scanning on a straight
+    order = [(start + j) % n for j in range(n)]
+    cur = None
+    for j in order:
+        sg = sign[j]
+        if cur and sg == cur['sg']:
+            cur['idx'].append(j); continue
+        if cur and sg == 0:
+            cur['gap'] = cur.get('gap', 0) + 1
+            if cur['gap'] <= 6:
+                cur['idx'].append(j); continue
+        if cur:
+            segs.append(cur)
+        cur = {'sg': sg, 'idx': [j]} if sg else None
+    if cur: segs.append(cur)
+    turns = []
+    for sgm in segs:
+        ids = [j for j in sgm['idx'] if sign[j] == sgm['sg']]
+        ang = math.degrees(sum(k[j] * STEP for j in sgm['idx']))
+        if abs(ang) < min_deg: continue
+        apex = max(ids, key=lambda j: abs(ks[j]))
+        turns.append(dict(dir='L' if sgm['sg'] > 0 else 'R', s_in=s[sgm['idx'][0]], s_out=s[sgm['idx'][-1]],
+                          s_apex=s[apex], angle=round(abs(ang)), r_min=round(1 / abs(ks[apex]), 1),
+                          v_apex_kmh=round(float(v[apex]) * 3.6), t_video=round(video_t_at_s(s[apex]), 1), _ids=sgm['idx']))
+    turns.sort(key=lambda t: t['s_apex'])
+    for nr, t in enumerate(turns, 1):
+        t['name'] = f'T{nr}'
+
+    return turns
+
+
 def main():
     _, L1 = centerline(1.0, STEP)
     scale = TARGET_LENGTH / L1
@@ -46,6 +86,20 @@ def main():
     roll = lambda a: np.roll(a, -i0, axis=0)
     q, v = roll(q), roll(v)
     tt = (roll(tt) - tt[i0]) % LAP
+
+    # ---- footage-first reshaping: every corner group turns by the angle measured on video ----
+    k0 = curvature(q)
+    k0s = np.convolve(np.r_[k0[-6:], k0, k0[:6]], np.ones(7) / 7, 'same')[6:-6]
+    raw_turns = detect_turns(q, k0, k0s, v, tt, STEP)
+    ids_of = {t['name']: t['_ids'] for t in raw_turns}
+    q, geo_factors = footage_geometry.solve(q, ids_of); closure = geo_factors['terms']['closure_m']
+    print('footage fit:', json.dumps(geo_factors['groups']), geo_factors['terms'])
+    q, _ = resample_closed(q, STEP); q *= TARGET_LENGTH / len(q) / STEP
+    q, _ = resample_closed(q, STEP)
+    n = len(q)
+    tsim, v = lap_on(q, STEP)
+    tt = np.r_[0, np.cumsum(STEP / v)][:-1] * (LAP / tsim); v = v * (tsim / LAP)
+    L = n * STEP
     s = np.arange(n) * STEP
 
     def s_at_video_t(t):
@@ -83,37 +137,7 @@ def main():
         w = np.clip(np.minimum(w, 2 * lim), MIN_WIDTH, None)
         w = np.convolve(np.r_[w[-8:], w, w[:8]], np.ones(17) / 17, 'same')[8:-8]
 
-    # ---- turns ----------------------------------------------------------------------------
-    thr = 1 / 55.0
-    sign = np.where(ks > thr, 1, np.where(ks < -thr, -1, 0))
-    segs = []; i = 0
-    start = int(np.argmin(np.abs(ks)))                    # begin scanning on a straight
-    order = [(start + j) % n for j in range(n)]
-    cur = None
-    for j in order:
-        sg = sign[j]
-        if cur and sg == cur['sg']:
-            cur['idx'].append(j); continue
-        if cur and sg == 0:
-            cur['gap'] = cur.get('gap', 0) + 1
-            if cur['gap'] <= 6:
-                cur['idx'].append(j); continue
-        if cur:
-            segs.append(cur)
-        cur = {'sg': sg, 'idx': [j]} if sg else None
-    if cur: segs.append(cur)
-    turns = []
-    for sgm in segs:
-        ids = [j for j in sgm['idx'] if sign[j] == sgm['sg']]
-        ang = math.degrees(sum(k[j] * STEP for j in sgm['idx']))
-        if abs(ang) < 25: continue
-        apex = max(ids, key=lambda j: abs(ks[j]))
-        turns.append(dict(dir='L' if sgm['sg'] > 0 else 'R', s_in=s[sgm['idx'][0]], s_out=s[sgm['idx'][-1]],
-                          s_apex=s[apex], angle=round(abs(ang)), r_min=round(1 / abs(ks[apex]), 1),
-                          v_apex_kmh=round(float(v[apex]) * 3.6), t_video=round(video_t_at_s(s[apex]), 1), _ids=sgm['idx']))
-    turns.sort(key=lambda t: t['s_apex'])
-    for nr, t in enumerate(turns, 1):
-        t['name'] = f'T{nr}'
+    turns = detect_turns(q, k, ks, v, tt, STEP, min_deg=12)
 
     # ---- kerbs (green/white, inside of every corner; outside exit kerb on the big ones) ---
     kerbs = []
@@ -195,25 +219,13 @@ def main():
                for a, b, sd in LADDER_T]
     dashes = [dict(s0=round(s_at_video_t(a), 1), s1=round(s_at_video_t(b), 1), offset=o, t_video=[a, b]) for a, b, o in DASH_T]
 
-    # ---- bumps: vertical-jolt events of the onboard (overlay-text frames <5 s excluded) ---
+    # ---- bumps: camera pitch jolts confirmed by 2+ independent laps (bumps_multi.py) ----
     bumps = []
-    rr = np.array(json.load(open(os.path.join(HERE, 'data/yaw_onboard_lap.json'))))
-    dy = rr[:, 2]; hp = dy - np.convolve(dy, np.ones(9) / 9, 'same')
-    en = np.convolve(np.abs(hp), np.ones(5) / 5, 'same')
-    thrb = np.median(en) + 3 * 1.4826 * np.median(np.abs(en - np.median(en)))
-    j = 0
-    while j < len(en):
-        if en[j] > thrb:
-            e = j
-            while e < len(en) and en[e] > thrb: e += 1
-            m = j + int(np.argmax(en[j:e])); tv = rr[m, 0] / 30
-            if tv > 5:
-                sx = s_at_video_t(tv)
-                if not bumps or (sx - bumps[-1]['s']) % L > 6:
-                    bumps.append(dict(s=round(sx, 1), height=round(min(0.035, 0.012 * float(en[m])), 3), t_video=round(tv, 2)))
-            j = e
-        j += 1
-
+    for bb in json.load(open(os.path.join(HERE, 'data/bumps_footage.json')))['bumps']:
+        sx = bb['frac'] * L
+        on_kerb = any((sx - k_['s0']) % L <= (k_['s1'] - k_['s0']) % L + 2 for k_ in kerbs)
+        bumps.append(dict(s=round(sx, 1), height=round(float(np.clip(0.012 * bb['strength'], 0.008, 0.04)), 3),
+                          kind='kerb strike' if on_kerb else 'surface bump', seen_in=bb['seen_in']))
     # ---- light poles, landmarks -----------------------------------------------------------
     poles = []
     for sd, sg in (('left', 1), ('right', -1)):
@@ -241,6 +253,7 @@ def main():
         length=round(L, 1),
         reference_lap=dict(time=LAP, source='onboard video #1 (1:05.915 fastest lap)'),
         evidence=dict(scale_m_per_layout_px=round(scale, 4), yaw_corr_anticlockwise=round(al['corr'], 3),
+                      footage_corner_groups=geo_factors, sketch_reshape_closure_m=round(closure, 1),
                       camera_yaw_smoothing_s=al['smooth_s']),
         centerline=dict(step=STEP, x=rnd(q[:, 0]), y=rnd(q[:, 1]), width=rnd(w), ref_speed=rnd(v, 2),
                         ref_time=rnd(tt, 3), wall_left=rnd(walls['left']['off']), wall_right=rnd(walls['right']['off']),
@@ -258,7 +271,7 @@ def main():
     for t in turns:
         print(f"  {t['name']:>4} {t['dir']} {t['angle']:4d} deg  s={t['s_apex']:6.0f}  Rmin {t['r_min']:5.1f} m  "
               f"~{t['v_apex_kmh']} km/h  video {t['t_video']:5.1f}s")
-    print('kerbs', len(kerbs), 'tyres', len(tyres), 'poles', len(poles), 'bumps', [(b['s'], b['t_video']) for b in bumps])
+    print('kerbs', len(kerbs), 'tyres', len(tyres), 'poles', len(poles), 'bumps', [(b['s'], b['kind']) for b in bumps])
     print('ladders', ladders); print('yellow', yellow)
 
 

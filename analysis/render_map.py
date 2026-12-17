@@ -57,8 +57,8 @@ except Exception:
     f = fs = ImageFont.load_default()
 for t in T['turns']:
     i = int(t['s_apex']) % n
-    sg = 1 if t['dir'] == 'L' else -1
-    p = q[i] - sg * nr[i] * (w[i] / 2 + 9)
+    sg = 1 if t['dir'] == 'L' else -1          # label on the inside of the corner
+    p = q[i] + sg * nr[i] * (w[i] / 2 + 6)
     x, y = P(p); g.text((x, y), t['name'], fill=(255, 255, 255), font=f, anchor='mm')
 x, y = P(q[0] + nr[0] * (w[0] / 2 + 6)); g.text((x, y), 'S/F', fill=(255, 255, 255), font=f, anchor='mm')
 i = 20; x, y = P(q[i]); x2, y2 = P(q[i] + d[i] * 12); g.line([x, y, x2, y2], fill=(255, 255, 255), width=3)

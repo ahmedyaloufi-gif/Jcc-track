@@ -68,7 +68,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 <canvas id="map" aria-label="Minimap"></canvas>
 <aside id="info">
   <h2>What's modelled</h2>
-  <p>Built from four onboard videos, analysed frame by frame, with the layout sketch as a starting shape. Corner order and spacing match both full-lap onboards to within 0.25 s, and the 1.1 km length comes from the X30 dash speeds.</p>
+  <p>Shaped from the onboard footage: every corner group turns by the angle measured on a fixed-camera X30 lap, straight lengths follow the corner timing of two full laps, and the 1.1 km length comes from the X30 dash speeds.</p>
   <ul>
     <li>Flat asphalt, 9 to 11 m wide, wider on the main straights</li>
     <li>Green and white flat kerbs on every apex, exit kerbs on the big corners</li>
@@ -129,7 +129,7 @@ function setDay(day) {
   moon.color.set(day ? 0xfff2dd : 0xdfe6ff); moon.intensity = day ? .95 : .55;
   for (const o of nightOnly) o.visible = !day;
   if (cityPts) cityPts.visible = !day;
-  ground.material.color.set(day ? 0x5f574c : 0x161615);
+  ground.material.color.set(day ? 0x6b604d : 0x1b1916);
   snap();
 }
 
@@ -175,7 +175,7 @@ const sideSign = s => s === 'left' ? 1 : -1;
 
 // ground
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshStandardMaterial({color: 0x2b2a29, roughness: 1}));
-ground.rotation.x = -Math.PI / 2; scene.add(ground);
+ground.rotation.x = -Math.PI / 2; ground.position.y = -.05; scene.add(ground);
 // paved apron out to the walls (runoff is asphalt in the footage)
 add(ribbon(0, N, m => WL[m] + .3, m => -WR[m] - .3, .01, () => 0x3f4044), vcMat({roughness: .95}));
 // track surface
@@ -201,7 +201,7 @@ for (let r = 0; r < 2; r++) {
 for (const k of T.kerbs) {
   const sg = sideSign(k.side);
   add(ribbon(Math.floor(k.s0), Math.ceil(k.s1), m => sg * (W[m] / 2 + .15), m => sg * (W[m] / 2 - 1.3), .06,
-    kk => (kk % 2 ? 0x00975a : 0xf2f2f2)), vcMat({roughness: .6}));
+    kk => (kk % 2 ? 0x16794b : 0xf2f2f2)), vcMat({roughness: .6}));
 }
 // yellow track-limit paint
 for (const y of T.yellow_paint) {
@@ -235,7 +235,7 @@ function wallGeo(side) {
     const tin = m => [P[m][0] + NR[m][0] * sg * (off[m] + .17), P[m][1] + NR[m][1] * sg * (off[m] + .17)];
     const tout = m => [P[m][0] + NR[m][0] * sg * (off[m] + TH - .17), P[m][1] + NR[m][1] * sg * (off[m] + TH - .17)];
     const ta = tin(i), tb = tin(j), ta2 = tout(i), tb2 = tout(j);
-    c.set(Math.floor(i / 2.4) % 2 ? 0xd6305f : 0xf1eff0).convertSRGBToLinear();
+    c.set(Math.floor(i / 2.4) % 2 ? 0xc62a3c : 0xf1eff0).convertSRGBToLinear();
     for (const [p, q, pt, qt] of [[a, b, ta, tb], [a2, b2, ta2, tb2]]) {
       const A = v3(p[0], p[1], 0), B = v3(q[0], q[1], 0), C2 = v3(qt[0], qt[1], H), D = v3(pt[0], pt[1], H);
       for (const v of [A, B, C2, A, C2, D]) { pos.push(v.x, v.y, v.z); col.push(c.r, c.g, c.b); }
@@ -244,7 +244,7 @@ function wallGeo(side) {
     for (const v of [A, B, C2, A, C2, D]) { pos.push(v.x, v.y, v.z); col.push(c.r * .9, c.g * .9, c.b * .9); }
     if (per[i] && per[j]) {   // tall light-blue perimeter wall behind the barrier
       const e = .8, p = pout(i, e), q = pout(j, e);
-      const A2 = v3(p[0], p[1], 0), B2 = v3(q[0], q[1], 0), C3 = v3(q[0], q[1], 2.6), D2 = v3(p[0], p[1], 2.6);
+      const A2 = v3(p[0], p[1], 0), B2 = v3(q[0], q[1], 0), C3 = v3(q[0], q[1], 3.0), D2 = v3(p[0], p[1], 3.0);
       for (const v of [A2, B2, C3, A2, C3, D2]) bpos.push(v.x, v.y, v.z);
     }
   }
@@ -252,7 +252,7 @@ function wallGeo(side) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.computeVertexNormals(); add(g, vcMat({roughness: .7}));
   const gb = new THREE.BufferGeometry(); gb.setAttribute('position', new THREE.Float32BufferAttribute(bpos, 3)); gb.computeVertexNormals();
-  add(gb, new THREE.MeshStandardMaterial({color: 0x9cc8e6, roughness: .8, side: THREE.DoubleSide}));
+  add(gb, new THREE.MeshStandardMaterial({color: 0xc3c6ca, roughness: .9, side: THREE.DoubleSide}));   // plain grey concrete perimeter wall
 }
 wallGeo('left'); wallGeo('right');
 
@@ -270,7 +270,7 @@ wallGeo('left'); wallGeo('right');
 
 // light poles + pools of light
 {
-  const pole = new THREE.CylinderGeometry(.12, .18, 14, 6), head = new THREE.BoxGeometry(1.6, .4, .8);
+  const pole = new THREE.CylinderGeometry(.14, .26, 20, 8), head = new THREE.BoxGeometry(2.2, .5, .9);
   const pm = new THREE.MeshStandardMaterial({color: 0x8a8f96, roughness: .6});
   const hm = new THREE.MeshBasicMaterial({color: 0xfffbe8});
   const glow = canvasTex(128, 128, (g, w) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,250,225,1)'); r.addColorStop(.25, 'rgba(255,245,210,.5)'); r.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); });
@@ -279,10 +279,10 @@ wallGeo('left'); wallGeo('right');
   const poolMat = new THREE.MeshBasicMaterial({map: glow, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false});
   const flare = new THREE.SpriteMaterial({map: glow, color: 0xfff5dd, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false});
   for (const p of T.light_poles) {
-    const x = p[0] - cx, y = p[1] - cy, v = v3(x, y, 7);
+    const x = p[0] - cx, y = p[1] - cy, v = v3(x, y, 10);
     const m = new THREE.Mesh(pole, pm); m.position.copy(v); scene.add(m);
-    const h = new THREE.Mesh(head, hm); h.position.copy(v3(x, y, 14.1)); h.lookAt(v3(0, 0, 14)); scene.add(h);
-    const s = new THREE.Sprite(flare); s.position.copy(v3(x, y, 14.1)); s.scale.set(9, 9, 1); scene.add(s); nightOnly.push(s);
+    const h = new THREE.Mesh(head, hm); h.position.copy(v3(x, y, 20.1)); h.lookAt(v3(0, 0, 20)); scene.add(h);
+    const s = new THREE.Sprite(flare); s.position.copy(v3(x, y, 20.1)); s.scale.set(11, 11, 1); scene.add(s); nightOnly.push(s);
     const out = Math.hypot(x, y) || 1;
     {   // a palm just outside the perimeter wall, beside each pole
       const px = x + x / out * 6 + 8 * (-y / out), py = y + y / out * 6 + 8 * (x / out);
@@ -292,7 +292,7 @@ wallGeo('left'); wallGeo('right');
         fr.rotation.set(0, f * Math.PI / 4 + Math.random() * .3, -.45 - Math.random() * .25, 'YXZ'); scene.add(fr);
       }
     }
-    const pool = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), poolMat); pool.rotation.x = -Math.PI / 2;
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), poolMat); pool.rotation.x = -Math.PI / 2;
     const towards = Math.hypot(x, y) || 1; pool.position.copy(v3(x - x / towards * 14, y - y / towards * 14, .09)); scene.add(pool); nightOnly.push(pool);
   }
 }
@@ -321,6 +321,20 @@ for (const lm of T.landmarks) {
     m.position.copy(v3(x, y, 1.6)); scene.add(m);
   }
 }
+// Jeddah skyline (towers on the horizon in the dusk onboards)
+{
+  const geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(0, .5, 0);
+  const win = canvasTex(64, 128, (g, w, h) => { g.fillStyle = '#8d96a1'; g.fillRect(0, 0, w, h);
+    for (let r = 0; r < 32; r++) for (let c = 0; c < 8; c++) { g.fillStyle = Math.random() < .55 ? '#ffd890' : '#4b5560'; g.fillRect(2 + c * 8, 2 + r * 4, 5, 2); } });
+  const mat = new THREE.MeshStandardMaterial({map: win, emissive: 0xffffff, emissiveMap: win, emissiveIntensity: .35, roughness: .7});
+  const im = new THREE.InstancedMesh(geo, mat, 70), m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+  for (let i = 0; i < 70; i++) {
+    const a = Math.PI * (.55 + Math.random() * .9), r = 650 + Math.random() * 450, h = i < 6 ? 120 + Math.random() * 140 : 20 + Math.random() * 70;
+    sc.set(18 + Math.random() * 25, h, 18 + Math.random() * 25); q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * 3);
+    m.compose(new THREE.Vector3(Math.cos(a) * r, 0, -Math.sin(a) * r), q, sc); im.setMatrixAt(i, m);
+  }
+  scene.add(im);
+}
 // distant city lights
 {
   const pts = [];
@@ -331,20 +345,44 @@ for (const lm of T.landmarks) {
 
 // ---------- kart model ----------
 function makeKart(ghost) {
+  // 1:1 rental-kart proportions (m): wheelbase ~1.05, track ~1.2, faces +X
   const g = new THREE.Group();
-  const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .5, transparent: ghost, opacity: ghost ? .35 : 1}, o));
-  const box = (w, h, d, c, x, y, z, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c, o)); m.position.set(x, y, z); g.add(m); return m; };
-  box(1.8, .08, 1.0, 0x1a1a1a, 0, .12, 0);                         // chassis
-  box(.5, .25, .9, 0x111111, .95, .25, 0);                          // nose
-  for (const z of [-.62, .62]) box(1.1, .22, .16, 0x15b84a, -.05, .25, z, {emissive: 0x0a7a2a, emissiveIntensity: .6}); // green side pods
-  box(.35, .35, .5, 0x1b1b1b, -.35, .38, 0);                        // seat
-  const torso = box(.3, .45, .45, ghost ? 0xffffff : 0x1b3fd1, -.3, .75, 0);      // driver torso (blue suit)
-  const hel = new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 12), M(0xf4f4f4)); hel.position.set(-.25, 1.1, 0); g.add(hel);
-  g.userData.driver = [torso, hel];
-  const wg = new THREE.CylinderGeometry(.14, .14, .18, 14); wg.rotateX(Math.PI / 2);
-  for (const [x, z, r] of [[.62, .58, .13], [.62, -.58, .13], [-.62, .63, .15], [-.62, -.63, .15]]) {
-    const w = new THREE.Mesh(wg, M(0x0c0c0c)); w.position.set(x, r, z); w.scale.setScalar(r / .14); g.add(w);
+  const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .5, metalness: o.metal || 0, transparent: ghost, opacity: ghost ? .35 : 1}, o));
+  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); g.add(m); return m; };
+  const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  const tube = (len, r = .016) => new THREE.CylinderGeometry(r, r, len, 8);
+  const black = M(0x161616), steel = M(0xb8bcc2, {metal: .6, roughness: .35}), body = M(0x141414, {roughness: .35});
+  const lime = M(0x39d353, {emissive: 0x1fa83a, emissiveIntensity: .8});
+  // frame
+  for (const z of [-.24, .24]) add(tube(1.25), steel, 0, .1, z, 0, 0, Math.PI / 2);
+  add(tube(.5), steel, .45, .1, 0, Math.PI / 2); add(tube(1.3, .022), steel, -.55, .14, 0, Math.PI / 2); // front bar, rear axle
+  add(B(1.0, .02, .5), M(0x2b2b2b), -.05, .09, 0);                                              // floor tray
+  // bodywork: nose, front panel, side pods, rear bumper
+  add(B(.42, .12, .95), body, .8, .16, 0); add(B(.3, .06, .9), lime, .82, .23, 0);
+  add(B(.05, .3, .38), body, .48, .32, 0, 0, 0, -.35);
+  for (const z of [-.6, .6]) { add(B(.85, .2, .2), body, -.02, .2, z); add(B(.7, .04, .21), lime, -.02, .31, z); }
+  add(B(.14, .16, 1.3), body, -.88, .18, 0);
+  // engine (right side), seat
+  add(B(.28, .28, .24), M(0x777b80, {metal: .4}), -.45, .3, -.32); add(tube(.25, .05), M(0x5a5d61), -.45, .3, -.48, Math.PI / 2);
+  add(B(.36, .34, .42), M(0x101010), -.3, .3, 0, 0, 0, .25);
+  // steering
+  add(tube(.45, .015), steel, .2, .35, 0, 0, 0, 1.1);
+  add(new THREE.TorusGeometry(.15, .018, 8, 24), black, .05, .55, 0, 0, Math.PI / 2 - .45, 0);
+  // wheels (slicks with silver rims)
+  const tyre = new THREE.CylinderGeometry(1, 1, 1, 20); tyre.rotateX(Math.PI / 2);
+  for (const [x, z, r, w] of [[.52, .55, .13, .13], [.52, -.55, .13, .13], [-.55, .62, .14, .2], [-.55, -.62, .14, .2]]) {
+    const t = add(tyre, black, x, r, z); t.scale.set(r, r, w);
+    const rim = add(tyre, steel, x, r, z + Math.sign(z) * .004); rim.scale.set(r * .62, r * .62, w * 1.02);
   }
+  // driver: legs to the pedals, torso leaning back, arms to the wheel, white helmet
+  const suit = M(ghost ? 0xffffff : 0x1b3fd1), suit2 = M(0x2fd157);
+  for (const z of [-.1, .1]) add(B(.62, .12, .12), suit, .22, .25, z, 0, 0, .12);
+  const torso = add(B(.24, .5, .4), suit, -.33, .62, 0, 0, 0, .35);
+  add(B(.25, .12, .41), suit2, -.31, .55, 0, 0, 0, .35);
+  for (const z of [-.19, .19]) add(B(.42, .08, .08), suit, -.08, .66, z, 0, 0, -.35);
+  const hel = add(new THREE.SphereGeometry(.15, 18, 14), M(0xf4f4f4, {roughness: .25}), -.38, .98, 0);
+  const visor = add(new THREE.SphereGeometry(.152, 18, 8, -.9, 1.8, 1.25, .5), M(0x111622, {roughness: .1}), -.38, .98, 0, 0, Math.PI / 2, 0);
+  g.userData.driver = [torso, hel, visor];
   scene.add(g); return g;
 }
 const kartMesh = makeKart(false), ghostMesh = makeKart(true);
@@ -450,7 +488,7 @@ function drawMap(pts) {
   mg.strokeStyle = '#fff'; mg.lineWidth = 2 * dpr; mg.beginPath();
   mg.moveTo(X(P[0][0] + NR[0][0] * 6), Y(P[0][1] + NR[0][1] * 6)); mg.lineTo(X(P[0][0] - NR[0][0] * 6), Y(P[0][1] - NR[0][1] * 6)); mg.stroke();
   mg.fillStyle = '#c9ced6'; mg.font = `${10 * dpr}px "Titillium Web",sans-serif`; mg.textAlign = 'center'; mg.textBaseline = 'middle';
-  for (const t of T.turns) { const i = Math.round(t.s_apex) % N, sg = t.dir === 'L' ? -1 : 1; mg.fillText(t.name, X(P[i][0] + NR[i][0] * sg * 13), Y(P[i][1] + NR[i][1] * sg * 13)); }
+  for (const t of T.turns) { const i = Math.round(t.s_apex) % N, sg = t.dir === 'L' ? 1 : -1; mg.fillText(t.name, X(P[i][0] + NR[i][0] * sg * 11), Y(P[i][1] + NR[i][1] * sg * 11)); }
   for (const [x, y, c] of pts) { mg.fillStyle = c; mg.beginPath(); mg.arc(X(x), Y(y), 4.5 * dpr, 0, 7); mg.fill(); }
 }
 
